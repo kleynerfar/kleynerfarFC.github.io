@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thiago Adael Farinango Callan</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+
+<!-- Meta para redes sociales y SEO -->
+<meta name="description" content="Invitación al cumpleaños de Thiago Adael Farinango Callan. ¡No faltes a la celebración!" />
+<meta property="og:title" content="Cumpleaños de Thiago" />
+<meta property="og:description" content="Ven a celebrar con nosotros el cumpleaños de Thiago el 17/01/2026." />
+<meta property="og:image" content="icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="TU_URL_AQUI" />
+
+<style>
+  body, html {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background: url('fondo.png') no-repeat center center / cover;
+  }
+
+  /* --- Pantalla de introducción --- */
+  #intro {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #fff;
+    text-align: center;
+    z-index: 1000;
+  }
+
+  #intro h1 {
+    font-size: 50px;
+    color: #ff2d75;
+    text-shadow: 0 0 20px #ffb3d1;
+    animation: aparecer 2s ease forwards, brillar 2s infinite alternate;
+  }
+
+  #intro p {
+    font-size: 24px;
+    margin-top: 20px;
+    color: #fff;
+    animation: aparecer 2s ease forwards 0.5s;
+  }
+
+  #btnStart {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 30px;
+    border: none;
+    background: #ff2d75;
+    color: white;
+    box-shadow: 0 0 15px #ff2d75;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  #btnStart:hover {
+    background: #ff4999;
+    transform: scale(1.1);
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes brillar {
+    0%, 100% { text-shadow: 0 0 10px #ffb3d1; }
+    50% { text-shadow: 0 0 35px #ff2d75; }
+  }
+
+  /* --- Contenido invitación oculto inicialmente --- */
+  #contenidoInvitacion {
+    display: none;
+  }
+
+  /* --- Estilos invitación --- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), rgba(0,0,0,0.35));
+    animation: luz 6s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  @keyframes luz {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.2); }
+  }
+  .contenedor-invitacion {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+  }
+  .card {
+    background: linear-gradient(135deg, #ffe6f0, #fff0f7);
+    border-radius: 30px;
+    padding: 30px 40px;
+    width: 380px;
+    max-width: 90vw;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: entrada 1.8s ease forwards;
+  }
+  @keyframes entrada {
+    from { transform: scale(0.8) rotateX(90deg); opacity: 0; }
+    to { transform: scale(1) rotateX(0); opacity: 1; }
+  }
+  .card h1 {
+    font-size: 32px;
+    color: #ff2d75;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ffb3d1;
+    animation: brillo 2s infinite;
+  }
+  @keyframes brillo {
+    0%,100% { text-shadow: 0 0 10px #ffb3d1; }
+    50% { text-shadow: 0 0 25px #ff2d75; }
+  }
+  .card p { font-size: 18px; margin: 8px 0; }
+
+  .gif-tenor {
+    width: 380px;
+    max-width: 90vw;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: flotar 3.5s ease-in-out infinite;
+    overflow: hidden;
+  }
+  @keyframes flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .globo {
+    position: absolute; bottom: -100px; font-size: 45px;
+    animation: subir 7s linear infinite; z-index: 0; user-select: none;
+  }
+  .globo:nth-child(1) { left: 5%; animation-delay: 0s; }
+  .globo:nth-child(2) { left: 30%; animation-delay: 2s; }
+  .globo:nth-child(3) { left: 60%; animation-delay: 4s; }
+  .globo:nth-child(4) { left: 85%; animation-delay: 1s; }
+  @keyframes subir { from { bottom: -100px; } to { bottom: 110%; } }
+
+  .confeti {
+    position: absolute; width: 10px; height: 10px;
+    animation: caer 5s linear infinite; z-index: 0; user-select: none; border-radius: 50%;
+  }
+  @keyframes caer { from { top: -10px; transform: rotate(0deg); } to { top: 110%; transform: rotate(360deg); } }
+
+  button.confirmar {
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 18px;
+    background:#ff2d75;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff2d75;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  button.confirmar:hover {
+    background: #ff4999;
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .contenedor-invitacion { flex-direction: column; gap: 30px; padding: 15px; }
+    .card, .gif-tenor { width: 90vw; max-width: none; border-radius: 25px; }
+    #intro h1 { font-size: 36px; }
+    #intro p { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pantalla de introducción -->
+<div id="intro">
+  <h1>🎉 Bienvenid@ 🎉</h1>
+  <p>Prepárate para celebrar el cumpleaños de Thiago!</p>
+  <button id="btnStart">¡Vamos!</button>
+</div>
+
+<!-- Contenido invitación -->
+<div id="contenidoInvitacion">
+  <div class="overlay"></div>
+
+  <div class="contenedor-invitacion">
+    <div class="card">
+      <h1>🎉 ¡Estás Invitado! 🎉</h1>
+      <p>🎂 Ven a celebrar mi cumpleaños</p>
+      <p><strong>👦 Nombre:</strong> Thiago Adael Farinango Callan</p>
+      <p><strong>🎈 Edad:</strong> 7 años</p>
+      <p><strong>📅 Fecha:</strong> 17 / 01 / 2026</p>
+      <p><strong>⏰ Hora:</strong> 2:00 pm</p>
+      <p><strong>📍 Lugar:</strong> La calle Malearte y Jode H Figueroa</p>
+      <p>✨ ¡Te esperamos! ✨</p>
+      <button class="confirmar" onclick="alert('¡Gracias por confirmar! Nos vemos en la fiesta 🎉')">Confirmar Asistencia</button>
+    </div>
+
+    <div class="gif-tenor">
+      <div class="tenor-gif-embed"
+        data-postid="21292147"
+        data-share-method="host"
+        data-aspect-ratio="1"
+        data-width="100%">
+      </div>
+    </div>
+  </div>
+
+  <div class="globo">🎈</div>
+  <div class="globo">🎈</div>
+  <div class="globo">🎈</div>
+  <div class="globo">🎈</div>
+</div>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+<script>
+  // Mostrar invitación al hacer clic en botón
+  document.getElementById('btnStart').addEventListener('click', () => {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('contenidoInvitacion').style.display = 'block';
+  });
+
+  // Confeti dinámico
+  for (let i = 0; i < 40; i++) {
+    const confeti = document.createElement("div");
+    confeti.className = "confeti";
+    confeti.style.left = Math.random() * 100 + "vw";
+    confeti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+    confeti.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(confeti);
+  }
+</script>
+
+</body>
+</html>
